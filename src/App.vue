@@ -1,5 +1,21 @@
 <script setup lang="ts">
-import ProfileAvatar from '@/components/ProfileAvatar.vue'
+import ProfileAvatar from '@/components/ProfileAvatar.vue';
+import { onMounted } from 'vue';
+import { API_ROUTES } from '@/api.ts';
+import type { Profile } from '@/interfaces/profile.ts';
+
+const profile = ref<Profile>();
+
+async function fetchProfile() {
+  const data = await fetch(API_ROUTES.profile);
+  // return data.json() as Promise<Profile>
+  const res = (await data.json()) as Profile;
+  profile.value = res;
+}
+
+onMounted(() => {
+  fetchProfile();
+});
 </script>
 
 <template>

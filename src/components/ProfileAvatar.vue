@@ -4,7 +4,9 @@ const { name } = defineProps<{ name: string }>()
 <template>
   <div class="profile-avatar">
     <img src="/public/avatar.png" class="profile-avatar__image" alt="user pic" />
-    <div><strong>Hello</strong>, {{ name }}</div>
+    <div>
+      Hello, <strong>{{ name }}</strong>
+    </div>
   </div>
 </template>
 
