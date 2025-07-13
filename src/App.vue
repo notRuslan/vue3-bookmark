@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ProfileAvatar from '@/components/ProfileAvatar.vue';
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { API_ROUTES } from '@/api.ts';
 import type { Profile } from '@/interfaces/profile.ts';
 
@@ -21,7 +21,7 @@ onMounted(() => {
 <template>
   <div class="app">
     <nav class="nav">
-      <ProfileAvatar name="Anton" />
+      <ProfileAvatar v-if="profile" :name="profile.name" />
     </nav>
     <main>Content</main>
   </div>
