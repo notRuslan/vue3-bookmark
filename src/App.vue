@@ -3,14 +3,17 @@ import ProfileAvatar from '@/components/ProfileAvatar.vue';
 import { onMounted, ref } from 'vue';
 import { API_ROUTES } from '@/api.ts';
 import type { Profile } from '@/interfaces/profile.interface.ts';
+import { useProfileStore } from '@/stores/profile.store.ts';
 
-const profile = ref<Profile>();
+// const profile = ref<Profile>();
+const store = useProfileStore();
 
 async function fetchProfile() {
   const data = await fetch(API_ROUTES.profile);
   // return data.json() as Promise<Profile>
   const res = (await data.json()) as Profile;
-  profile.value = res;
+  store.value = res;
+  // profile.value = res;
 }
 
 onMounted(() => {
@@ -21,7 +24,7 @@ onMounted(() => {
 <template>
   <div class="app">
     <nav class="nav">
-      <ProfileAvatar v-if="profile" :name="profile.name" />
+      <ProfileAvatar v-if="store.profile" :name="store.profile.name" />
     </nav>
     <main>Content</main>
   </div>
