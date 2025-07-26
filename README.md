@@ -57,3 +57,9 @@ npm run lint
 ```bash
 npm i pinia
 ```
+
+## Axios
+
+```bash
+npm i axios
+```
