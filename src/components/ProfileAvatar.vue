@@ -1,11 +1,18 @@
 <script setup lang="ts">
-const { name } = defineProps<{ name: string }>()
+import { useProfileStore } from '@/stores/profile.store.ts';
+import { onMounted } from 'vue';
+
+const store = useProfileStore();
+
+onMounted(() => {
+  store.fetchProfile();
+});
 </script>
 <template>
-  <div class="profile-avatar">
+  <div class="profile-avatar" v-if="store.profile">
     <img src="/public/avatar.png" class="profile-avatar__image" alt="user pic" />
     <div>
-      Hello, <strong>{{ name }}</strong>
+      Hello, <strong>{{ store.profile.name }}</strong>
     </div>
   </div>
 </template>
