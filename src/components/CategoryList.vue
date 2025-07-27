@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useCategoryStore } from '@/stores/category.store.ts';
 import { onMounted } from 'vue';
+import ButtonItem from '@/components/ButtonItem.vue';
+import IconPlus from '@/icons/IconPlus.vue';
 
 const store = useCategoryStore();
 onMounted(() => {
@@ -13,6 +15,11 @@ onMounted(() => {
     <li class="list-item" v-for="item in store.categories" :key="item.id">
       <a :href="`/${item.alias}`">{{ item.name }}</a>
     </li>
+    <li>
+      <ButtonItem @click="store.createCategory">
+        <IconPlus />
+      </ButtonItem>
+    </li>
   </ul>
 </template>
 
@@ -23,6 +30,10 @@ onMounted(() => {
   gap: 34px;
   margin: 0;
   padding: 0;
+}
+
+.category-list li {
+  list-style: none;
 }
 
 .list-item {
