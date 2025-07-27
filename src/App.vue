@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import ProfileAvatar from '@/components/ProfileAvatar.vue';
+import CategoryList from '@/components/CategoryList.vue';
 </script>
 
 <template>
   <div class="app">
     <nav class="nav">
       <ProfileAvatar />
+      <CategoryList />
     </nav>
     <main>Content</main>
   </div>
