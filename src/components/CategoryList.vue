@@ -13,7 +13,7 @@ onMounted(() => {
 <template>
   <ul class="category-list">
     <li class="list-item" v-for="item in store.categories" :key="item.id">
-      <RouterLink active-class="" exact-active-class="" :to="`/main/${item.alias}`"
+      <RouterLink active-class="active-link" :to="`/main/${item.alias}`"
         >{{ item.name }}
       </RouterLink>
     </li>
@@ -47,6 +47,11 @@ onMounted(() => {
   font-size: 14px;
   transition: all 0.5s;
   color: var(--color-fg);
+}
+
+.list-item a.active-link {
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .list-item a:hover {
