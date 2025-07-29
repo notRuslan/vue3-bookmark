@@ -13,6 +13,7 @@ export const router = createRouter({
     {
       path: '/main',
       component: MainView,
+      name: 'main',
       children: [
         { path: '', component: TestComponent },
         { path: 'new', component: TestComponent2 },
