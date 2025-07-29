@@ -11,8 +11,8 @@ export const router = createRouter({
       component: () => import('./views/MainView.vue'),
       // name: 'main',
       children: [
-        { path: '', component: () => import('./components/TestComponent.vue'), name: 'main' },
-        { path: 'new', component: () => import('./components/TestComponent2.vue') },
+        { path: '', component: () => import('./views/IndexView.vue'), name: 'main' },
+        { path: ':alias', component: () => import('./views/CategoryView.vue') },
       ],
     },
   ],
