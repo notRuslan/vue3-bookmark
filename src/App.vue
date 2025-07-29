@@ -4,18 +4,18 @@ import CategoryList from '@/components/CategoryList.vue';
 </script>
 
 <template>
-  <div class="app">
-    <nav class="nav">
-      <ProfileAvatar />
-      <CategoryList />
-    </nav>
-    <main>
-      <RouterView />
-    </main>
-  </div>
+  <!--  <div class="app">
+      <nav class="nav">
+        <ProfileAvatar />
+        <CategoryList />
+      </nav>
+      <main>
+      </main>
+    </div>-->
+  <RouterView />
 </template>
 
-<style scoped>
+<!--<style scoped>
 .app {
   display: flex;
   min-height: calc(100vh - 140px);
@@ -27,4 +27,4 @@ import CategoryList from '@/components/CategoryList.vue';
 .nav {
   min-width: 400px;
 }
-</style>
+</style>-->
