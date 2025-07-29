@@ -3,14 +3,9 @@ import './assets/main.css';
 import { createApp } from 'vue';
 import App from './App.vue';
 import { createPinia } from 'pinia';
-import { createRouter, createWebHistory } from 'vue-router';
+import { router } from '@/routes.ts';
 
 // createApp(App).use().mount('#app');
-
-const router = createRouter({
-  routes: [],
-  history: createWebHistory(),
-});
 
 const pinia = createPinia();
 
