@@ -9,7 +9,9 @@ import CategoryList from '@/components/CategoryList.vue';
       <ProfileAvatar />
       <CategoryList />
     </nav>
-    <main>Content</main>
+    <main>
+      <RouterView />
+    </main>
   </div>
 </template>
 
