@@ -13,7 +13,9 @@ onMounted(() => {
 <template>
   <ul class="category-list">
     <li class="list-item" v-for="item in store.categories" :key="item.id">
-      <RouterLink :to="`/main/${item.alias}`">{{ item.name }}</RouterLink>
+      <RouterLink active-class="" exact-active-class="" :to="`/main/${item.alias}`"
+        >{{ item.name }}
+      </RouterLink>
     </li>
     <li>
       <ButtonItem @click="store.createCategory">
