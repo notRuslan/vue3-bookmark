@@ -1,5 +1,33 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import ButtonText from '@/components/ButtonText.vue';
+</script>
 
-<template>Authorisation</template>
+<template>
+  <div class="auth">
+    <div class="auth__form">
+      <h1 class="auth__header">Bookmarkly</h1>
+      <ButtonText>Entrance</ButtonText>
+    </div>
+  </div>
+</template>
 
-<style scoped></style>
+<style scoped>
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.auth__header {
+  font-size: 52px;
+  font-weight: 700;
+}
+
+.auth__form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  flex-flow: column;
+}
+</style>
