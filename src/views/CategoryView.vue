@@ -5,6 +5,9 @@ const route = useRoute();
 console.log(route.params.alias);
 </script>
 
-<template>Category</template>
+<template>
+  Category
+  {{ route.params.alias }}
+</template>
 
 <style scoped></style>
