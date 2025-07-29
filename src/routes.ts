@@ -8,11 +8,11 @@ export const router = createRouter({
   routes: [
     {
       path: '/',
-      component: AuthView,
+      component: () => import('./views/AuthView.vue'),
     },
     {
       path: '/main',
-      component: MainView,
+      component: () => import('./views/MainView.vue'),
       // name: 'main',
       children: [
         { path: '', component: TestComponent, name: 'main' },
