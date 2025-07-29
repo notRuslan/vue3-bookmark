@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import ButtonText from '@/components/ButtonText.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 </script>
 
 <template>
   <div class="auth">
     <div class="auth__form">
       <h1 class="auth__header">Bookmarkly</h1>
-      <ButtonText>Entrance</ButtonText>
+      <ButtonText @click="router.push('/main')">Entrance</ButtonText>
     </div>
   </div>
 </template>
