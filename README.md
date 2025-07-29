@@ -69,3 +69,9 @@ npm i axios
 ```bash
 npm i vue-router@4
 ```
+
+## RouterLink
+
+exact-active-class="" - style for full exact match
+
+active-class="" - not full match. for all included pages
