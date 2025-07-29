@@ -63,3 +63,9 @@ npm i pinia
 ```bash
 npm i axios
 ```
+
+## Vue router
+
+```bash
+npm i vue-router@4
+```
