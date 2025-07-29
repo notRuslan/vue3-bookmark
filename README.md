@@ -75,3 +75,7 @@ npm i vue-router@4
 exact-active-class="" - style for full exact match
 
 active-class="" - not full match. for all included pages
+
+```bash
+npm i uuid
+```

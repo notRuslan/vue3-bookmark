@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import type { Category } from '@/interfaces/category.interface.ts';
 import { ref } from 'vue';
 import { API_ROUTES, http } from '@/api.ts';
+import { v4 as uuidv4 } from 'uuid';
 
 export const useCategoryStore = defineStore('category', () => {
   const categories = ref<Category[]>([]);
@@ -14,7 +15,7 @@ export const useCategoryStore = defineStore('category', () => {
   async function createCategory() {
     const { data } = await http.post<Category>(API_ROUTES.categories, {
       name: 'New Category',
-      alias: 'new',
+      alias: uuidv4(),
     });
     categories.value.push(data);
   }
