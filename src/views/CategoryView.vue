@@ -1,23 +1,31 @@
 <script setup lang="ts">
 import { useRoute, onBeforeRouteUpdate } from 'vue-router';
 import { useCategoryStore } from '@/stores/category.store.ts';
+import { useBookmarkStore } from '@/stores/bookmark.store.ts';
 import type { Category } from '@/interfaces/category.interface.ts';
 import { ref, watch } from 'vue';
 
 const route = useRoute();
-const state = useCategoryStore();
+const categoryStore = useCategoryStore();
+const bookmarkStore = useBookmarkStore();
 const category = ref<Category>();
 
 watch(
-  () => state.categories,
-  () => {
-    category.value = state.getCategoryByAlias(route.params.alias);
+  () => ({
+    alias: route.params.alias,
+    categories: categoryStore.categories,
+  }),
+  (data) => {
+    category.value = categoryStore.getCategoryByAlias(data.alias);
+    if (category.value) {
+      bookmarkStore.fetchBookmarks(category.value.id);
+    }
   },
 );
 
 // onBeforeRouteUpdate((to, from) => {
 onBeforeRouteUpdate((to) => {
-  category.value = state.getCategoryByAlias(to.params.alias);
+  category.value = categoryStore.getCategoryByAlias(to.params.alias);
 });
 </script>
 
@@ -25,6 +33,7 @@ onBeforeRouteUpdate((to) => {
   Category
   {{ route.params.alias }}
   {{ category?.name }}
+  {{ bookmarkStore.bookmarks.length }}
 </template>
 
 <style scoped></style>
