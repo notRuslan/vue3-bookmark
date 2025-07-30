@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router';
+import { useRoute, onBeforeRouteUpdate } from 'vue-router';
 import { useCategoryStore } from '@/stores/category.store.ts';
 import type { Category } from '@/interfaces/category.interface.ts';
 import { ref, watch } from 'vue';
@@ -9,16 +9,16 @@ const state = useCategoryStore();
 const category = ref<Category>();
 
 watch(
-  () => ({
-    alias: route.params.alias,
-    categories: state.categories,
-  }),
-  (data) => {
-    category.value = state.getCategoryByAlias(data.alias);
+  () => state.categories,
+  () => {
+    category.value = state.getCategoryByAlias(route.params.alias);
   },
 );
 
-// console.log(state.getCategoryByAlias(route.params.alias));
+// onBeforeRouteUpdate((to, from) => {
+onBeforeRouteUpdate((to) => {
+  category.value = state.getCategoryByAlias(to.params.alias);
+});
 </script>
 
 <template>
