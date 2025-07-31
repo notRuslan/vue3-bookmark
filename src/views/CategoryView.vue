@@ -3,12 +3,19 @@ import { useRoute, onBeforeRouteUpdate } from 'vue-router';
 import { useCategoryStore } from '@/stores/category.store.ts';
 import { useBookmarkStore } from '@/stores/bookmark.store.ts';
 import type { Category } from '@/interfaces/category.interface.ts';
-import { ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
 const route = useRoute();
 const categoryStore = useCategoryStore();
 const bookmarkStore = useBookmarkStore();
 const category = ref<Category>();
+
+onMounted(() => {
+  category.value = categoryStore.getCategoryByAlias(route.params.alias);
+  if (category.value) {
+    bookmarkStore.fetchBookmarks(category.value.id);
+  }
+});
 
 watch(
   () => ({
